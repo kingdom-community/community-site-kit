@@ -13,6 +13,8 @@ export {NextLinkComposed, type NextLinkComposedProps} from './components/NextLin
 export {createSeo, type SeoDefaults, type SeoProps} from './components/Seo.js';
 export {TopBar, type TopBarProps} from './components/TopBar.js';
 export {BottomBar, type BottomBarProps, type FooterLink} from './components/BottomBar.js';
+export {Breadcrumbs, type BreadcrumbsProps} from './components/Breadcrumbs.js';
+export {SiteFamily, type FamilySite, type SiteFamilyProps} from './components/SiteFamily.js';
 export {ErrorPage, type ErrorPageProps} from './components/ErrorPage.js';
 export {UnavailablePanel, type UnavailablePanelProps} from './components/UnavailablePanel.js';
 export {SkipLink, type SkipLinkProps} from './components/SkipLink.js';
@@ -53,6 +55,7 @@ export {
     type NavLink,
     type NavMenu
 } from './utils/nav.js';
+export {breadcrumbJsonLd, parentCrumb, type Crumb} from './utils/breadcrumbs.js';
 export {
     DEFAULT_BASE_URL,
     absoluteUrl,
