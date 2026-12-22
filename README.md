@@ -216,6 +216,42 @@ components use it for their in-site links. `linkAs`, `replace`, `scroll`,
 `shallow`, `prefetch` and `locale` are passed through to `next/link`; any other
 prop goes onto the anchor.
 
+#### Breadcrumbs and links between sites
+
+```tsx
+import {Breadcrumbs, SiteFamily, breadcrumbJsonLd} from '@kingdom-community/community-site-kit';
+
+const crumbs = [
+    {label: 'My Community', href: '/'},
+    {label: 'Guides', href: '/guides'},
+    {label: 'Getting started', href: '/guides/getting-started'}
+];
+
+<Breadcrumbs crumbs={crumbs}/>
+<script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbJsonLd(baseUrl, crumbs)).replace(/</g, '\\u003c')}}
+/>
+```
+
+The last crumb is the current page and is not a link. On phones the trail shrinks
+to the parent page alone ("‹ Guides"). `breadcrumbJsonLd` builds search-engine
+data from the same trail.
+
+`SiteFamily` is a footer row for sites that belong together. The one matching
+`current` is plain text; the rest open in the same tab.
+
+```tsx
+<SiteFamily
+    label="Our sites"
+    current="https://example.com"
+    sites={[
+        {label: 'Community', href: 'https://example.com'},
+        {label: 'Server', href: 'https://play.example.com'}
+    ]}
+/>
+```
+
 ### 3. Per-page metadata
 
 ```tsx
@@ -595,7 +631,8 @@ Everything else is a prop.
 ## API
 
 **Components** — `ColorModeProvider`, `ColorModeToggle`, `ColorModeToggleSwitch`,
-`createColorModeToggleSwitch`, `TopBar`, `BottomBar`, `ErrorPage`,
+`createColorModeToggleSwitch`, `TopBar`, `BottomBar`, `Breadcrumbs`,
+`SiteFamily`, `ErrorPage`,
 `UnavailablePanel`, `SkipLink`, `NextLinkComposed`, `createSeo`, `CatalogueGrid`,
 `TieredCatalogueGrid`, `CatalogueFilterBar`.
 
